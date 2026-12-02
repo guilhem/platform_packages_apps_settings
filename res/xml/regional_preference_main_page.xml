@@ -49,6 +49,12 @@
                 android:value="fw"/>
         </Preference>
 
+        <ListPreference
+            android:key="key_regional_calendar"
+            android:title="@string/sync_calendar"
+            android:persistent="false"
+            settings:controller="com.android.settings.regionalpreferences.CalendarPreferenceController" />
+
         <Preference
             android:key="key_numbering_system"
             android:title="@string/numbers_preferences_title"

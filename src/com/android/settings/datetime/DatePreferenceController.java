@@ -25,8 +25,8 @@ import android.app.timedetector.ManualTimeSuggestion;
 import android.app.timedetector.TimeDetector;
 import android.app.timedetector.TimeDetectorHelper;
 import android.content.Context;
+import android.icu.text.DateFormat;
 import android.text.TextUtils;
-import android.text.format.DateFormat;
 import android.util.Log;
 import android.widget.DatePicker;
 
@@ -37,6 +37,8 @@ import com.android.settings.core.BasePreferenceController;
 import com.android.settingslib.RestrictedPreference;
 
 import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
 
 public class DatePreferenceController extends BasePreferenceController
         implements DatePickerDialog.OnDateSetListener {
@@ -79,8 +81,8 @@ public class DatePreferenceController extends BasePreferenceController
 
     @Override
     public CharSequence getSummary() {
-        Calendar now = Calendar.getInstance();
-        return DateFormat.getLongDateFormat(mContext).format(now.getTime());
+        Locale locale = mContext.getResources().getConfiguration().getLocales().get(0);
+        return DateFormat.getDateInstance(DateFormat.LONG, locale).format(new Date());
     }
 
     @Override
