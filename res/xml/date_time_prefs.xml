@@ -103,6 +103,13 @@
             android:key="24 hour"
             android:title="@string/date_time_24hour"
             settings:controller="com.android.settings.datetime.TimeFormatPreferenceController" />
+
+        <SwitchPreferenceCompat
+            android:key="decimal_clock"
+            android:persistent="false"
+            android:title="@string/decimal_clock_title"
+            android:summary="@string/decimal_clock_summary"
+            settings:controller="com.android.settings.datetime.DecimalClockPreferenceController" />
     </PreferenceCategory>
 
 </PreferenceScreen>
